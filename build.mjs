@@ -7,6 +7,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const read = name => readFileSync(path.join(root, name), 'utf8');
 const pages = JSON.parse(read('source/routes.json'));
 const layout = read('source/layout.html');
+const streetLayout = read('source/street-layout.html');
 const arabic = JSON.parse(read('source/ar.json'));
 const languages = ['en', 'ar'];
 const assetVersion = name => createHash('sha256').update(read(name).replaceAll('\r\n', '\n')).digest('hex').slice(0, 12);
@@ -14,6 +15,8 @@ const versions = {
   THEME_VERSION: assetVersion('theme-init.js'),
   STYLE_VERSION: assetVersion('style.css'),
   SCRIPT_VERSION: assetVersion('script.js'),
+  STREET_STYLE_VERSION: assetVersion('street.css'),
+  STREET_SCRIPT_VERSION: assetVersion('street.js'),
 };
 const origin = 'https://www.saifthabet.tech';
 const shareImage = 'saif-thabet-share.jpg';
@@ -34,7 +37,7 @@ function localizeMarkup(markup, language) {
   return markup.replace(/<!--[\s\S]*?-->|<[^>]+>|[^<]+/g, part => {
     if (part.startsWith('<!--')) return part;
     if (part.startsWith('<')) {
-      return part.replace(/\b(alt|aria-label)="([^"]+)"/g, (_, attr, value) => `${attr}="${arabicText(value)}"`);
+      return part.replace(/\b(alt|aria-label|data-street-(?:layers|nawan|thabet|caption))="([^"]+)"/g, (_, attr, value) => `${attr}="${arabicText(value)}"`);
     }
     return part.replace(/\S[\s\S]*\S|\S/, value => arabicText(value.replace(/\s+/g, ' ')));
   });
@@ -77,11 +80,12 @@ function homeStructuredData(page, language, personName) {
   const json = JSON.stringify(data).replaceAll('<', '\\u003c');
   return `  <script type="application/ld+json">${json}</script>`;
 }
-const cleanLinks = (content, language) => content.replace(/href="(index|work|experience|contact)\.html([?#][^"]*)?"/g, (_, slug, suffix = '') => `href="${pagePath(slug, language)}${suffix}"`);
+const cleanLinks = (content, language) => content.replace(/href="(index|work|experience|contact|street)\.html([?#][^"]*)?"/g, (_, slug, suffix = '') => `href="${pagePath(slug, language)}${suffix}"`);
 const icons = {
   hero: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
   projects: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   contact: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+  street: '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10"/>',
 };
 const icon = name => `<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name]}</svg>`;
 icons.work = icons.projects;
@@ -93,6 +97,7 @@ const alternateLinks = page => [...languages, 'x-default'].map(language => {
 }).join('\n');
 
 function buildPage(page, language) {
+  const isStreet = page.layout === 'street';
   const isArabic = language === 'ar';
   const alternateLanguage = isArabic ? 'en' : 'ar';
   const localPage = isArabic ? page.ar : page;
@@ -108,7 +113,7 @@ function buildPage(page, language) {
   const content = page.sections.map((name, index) => {
     let section = read(`source/${name}.html`);
     if (index === 0) {
-      section = section.replace(/<section\b[^>]*>/, '$&\n    <div class="page-constellation" aria-hidden="true"><canvas id="pageConstellation"></canvas></div>');
+      if (!isStreet) section = section.replace(/<section\b[^>]*>/, '$&\n    <div class="page-constellation" aria-hidden="true"><canvas id="pageConstellation"></canvas></div>');
     } else {
       section = section.replace(/<h1\b/g, '<h2').replace(/<\/h1>/g, '</h2>');
     }
@@ -137,7 +142,7 @@ function buildPage(page, language) {
     YEAR: new Date().getUTCFullYear(),
     ...versions,
   };
-  const output = localizeMarkup(layout, language).replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
+  const output = localizeMarkup(isStreet ? streetLayout : layout, language).replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
     if (!(key in tokens)) throw new Error(`Unknown layout token: ${key}`);
     return tokens[key];
   });

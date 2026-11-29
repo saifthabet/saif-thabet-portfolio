@@ -42,5 +42,16 @@
       "title": "التواصل | سيف ثابت",
       "description": "تواصل مع سيف ثابت لمناقشة تطوير موقع أو واجهة ويب أو فرصة تعاون."
     }
+  },
+  {
+    "id": "street", "slug": "street", "layout": "street", "label": "Walk Through Sana’a", "mobileLabel": "The Walk",
+    "title": "Walk Through Sana’a | Saif Thabet",
+    "description": "Explore three of Saif Thabet’s projects on an interactive, illustrated street in Sana’a.",
+    "sections": ["street"],
+    "ar": {
+      "label": "جولة في صنعاء", "mobileLabel": "الجولة",
+      "title": "جولة في صنعاء | سيف ثابت",
+      "description": "استكشف ثلاثة من مشاريع سيف ثابت في جولة تفاعلية عبر شارع مرسوم في صنعاء."
+    }
   }
 ]

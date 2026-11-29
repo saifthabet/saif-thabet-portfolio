@@ -365,7 +365,7 @@ html:not([data-enhanced]) .theme-toggle { display: none; }
   body { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
   .mobile-bar {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     position: fixed;
     inset: auto 0 calc(12px + env(safe-area-inset-bottom, 0px));
     width: min(460px, calc(100% - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
@@ -392,8 +392,9 @@ html:not([data-enhanced]) .theme-toggle { display: none; }
     color: var(--dock-text);
     transition: color 180ms ease, background 180ms ease;
     font-family: var(--font-body);
-    font-size: 13px;
+    font-size: clamp(10px, 3.25vw, 13px);
     line-height: 1.2;
+    text-align: center;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
   }

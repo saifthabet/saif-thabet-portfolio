@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html class="street-page" lang="{{LANGUAGE}}" dir="{{DIRECTION}}" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="{{URL}}" />
+{{ALTERNATES}}
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <script src="/theme-init.js?v={{THEME_VERSION}}"></script>
+  <link rel="stylesheet" href="/style.css?v={{STYLE_VERSION}}" />
+  <link rel="stylesheet" href="/street.css?v={{STREET_STYLE_VERSION}}" />
+  <script src="/street.js?v={{STREET_SCRIPT_VERSION}}" defer></script>
+</head>
+<body>
+  <header class="street-page__header">
+    <a class="street-home nav__logo--image" href="index.html" aria-label="Back to Home">
+      <img class="nav__brand-image" src="/saif-logo.webp" alt="" width="192" height="192" />
+    </a>
+  </header>
+  <main>
+{{CONTENT}}
+  </main>
+</body>
+</html>

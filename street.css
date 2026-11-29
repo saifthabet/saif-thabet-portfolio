@@ -1,0 +1,98 @@
+html.street-page {
+  --street-sky: #0c1020;
+  --street-sky-mid: #211e30;
+  --street-horizon: #504449;
+  --street-hills: #302b38;
+  --street-road: #494041;
+  --street-road-shade: #292429;
+  --street-vignette: #1210166e;
+  --street-intro-color: #fff3dd;
+  --street-intro-shade: #12101655;
+  --street-intro-shadow: #120e0a;
+  background: var(--bg);
+  scroll-behavior: auto;
+  scroll-padding: 0;
+}
+
+html.street-page[data-theme="light"] {
+  --street-sky: #84b5d3;
+  --street-sky-mid: #c9dce4;
+  --street-horizon: #ffdfad;
+  --street-hills: #8b8b99;
+  --street-road: #a4988b;
+  --street-road-shade: #756e69;
+  --street-vignette: #3127261c;
+  --street-intro-color: #251b13;
+  --street-intro-shade: #fff3dd50;
+  --street-intro-shadow: #fff3dd;
+}
+
+.street-page body {
+  display: block;
+  padding: 0;
+}
+
+.street-page__header {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  padding: calc(env(safe-area-inset-top) + clamp(12px, 3vw, 26px))
+    max(12px, env(safe-area-inset-left), env(safe-area-inset-right), 3vw) 0;
+  pointer-events: none;
+}
+
+.street-home {
+  display: block;
+  pointer-events: auto;
+}
+
+.street-walk.is-interactive { min-height: 235svh; }
+.street-walk.has-candlelit-courtyard { min-height: 280svh; }
+
+.street-walk__frame {
+  position: sticky;
+  inset-block-start: 0;
+  isolation: isolate;
+  overflow: hidden;
+  block-size: 100svh;
+  block-size: 100dvh;
+  color: #fff3dd;
+  background: linear-gradient(var(--street-sky), var(--street-horizon) 55%, var(--street-road-shade));
+}
+
+.street-walk__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.street-walk__intro {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: calc(76px + env(safe-area-inset-top)) 12px 36px;
+  color: var(--street-intro-color);
+  background: linear-gradient(var(--street-intro-shade), transparent);
+  text-align: center;
+  text-shadow: 0 1px 16px var(--street-intro-shadow);
+  pointer-events: none;
+}
+
+.street-walk__eyebrow {
+  display: block;
+  margin-block-end: 8px;
+  font: 400 clamp(19px, 4.8vw, 27px) / 1.1 'Amiri', Georgia, serif;
+}
+
+.street-walk__title {
+  font: 400 clamp(36px, 10.4vw, 74px) / .94 var(--font-display);
+  text-wrap: balance;
+}
+
+.street-walk__title span { display: block; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .street-walk__intro { padding-block-start: calc(58px + env(safe-area-inset-top)); }
+  .street-walk__title { font-size: clamp(34px, 7vw, 52px); }
+}
