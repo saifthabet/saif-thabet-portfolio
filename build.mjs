@@ -104,7 +104,8 @@ function buildPage(page, language) {
   const personName = isArabic ? arabicText('Saif Thabet') : 'Saif Thabet';
   const nav = mobile => pages.map(item => {
     const label = (isArabic ? item.ar : item).label;
-    return `<li><a href="${item.slug}.html" class="${mobile ? 'mobile-link' : 'nav__link'}${item.id === page.id ? ' active' : ''}"${item.id === page.id ? ' aria-current="page"' : ''}>${label}</a></li>`;
+    const content = mobile ? label : `${icon(item.id)}<span>${label}</span>`;
+    return `<li><a href="${item.slug}.html" class="${mobile ? 'mobile-link' : 'nav__link'}${item.id === page.id ? ' active' : ''}"${item.id === page.id ? ' aria-current="page"' : ''}>${content}</a></li>`;
   }).join('\n      ');
   const bottomNav = pages.map(item => {
     const label = (isArabic ? item.ar : item).mobileLabel;
