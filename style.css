@@ -347,9 +347,10 @@ button { cursor: pointer; border: none; background: none; }
   border: 1px solid #5b5e63;
   border-radius: 50%;
   background: #101113;
-  color: #e6e7e9;
+  color: #ffd778;
   font: 650 12px / 1 'Outfit', Arial, sans-serif;
   letter-spacing: .06em;
+  text-shadow: 0 0 4px rgba(255,200,87,.75), 0 0 9px rgba(255,176,48,.35);
   box-shadow: 0 3px 8px rgba(0,0,0,.34), inset 0 1px 2px #000;
   transition: color var(--transition-fast), border-color var(--transition-fast);
 }
