@@ -364,12 +364,12 @@ button { cursor: pointer; border: none; background: none; }
   border-radius: inherit;
   background: linear-gradient(145deg, #191a1d 12%, #35373b 76%, #434549);
   box-shadow: inset 0 1px 2px rgba(255,255,255,.07), 0 2px 3px #000;
-  transition: transform 150ms ease, box-shadow 150ms ease;
+  transition: transform 105ms ease-out, box-shadow 105ms ease-out;
 }
 .language-switch:hover { border-color: var(--accent); color: #ffe5b6; }
-.language-switch:active span {
-  transform: translateY(1px) scale(.95);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,.65);
+.language-switch:is(:active, [data-pressing]) span {
+  transform: translateY(2px) scale(.89);
+  box-shadow: inset 0 3px 5px rgba(0,0,0,.78), inset 0 -1px 1px rgba(255,255,255,.12);
 }
 .theme-toggle {
   --switch-motion: 380ms cubic-bezier(.25, .8, .3, 1);

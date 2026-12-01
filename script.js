@@ -27,6 +27,7 @@ const menuButton = document.getElementById('hamburger');
 const menu = document.getElementById('mobileMenu');
 const themeToggle = document.getElementById('themeToggle');
 const mobileLayout = matchMedia('(max-width: 1100px)');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const languageSwitch = document.getElementById('languageSwitch');
 const alternatePath = languageSwitch.pathname;
 
@@ -36,7 +37,22 @@ function syncLanguageLink() {
 
 syncLanguageLink();
 window.addEventListener('hashchange', syncLanguageLink);
-window.addEventListener('pageshow', syncLanguageLink);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) delete languageSwitch.dataset.pressing;
+  syncLanguageLink();
+});
+
+languageSwitch.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !motion.matches) return;
+
+  event.preventDefault();
+  if (languageSwitch.hasAttribute('data-pressing')) return;
+
+  const destination = languageSwitch.href;
+  languageSwitch.dataset.pressing = '';
+  // Let the face reach its pressed position before leaving the page.
+  setTimeout(() => location.assign(destination), 200);
+});
 
 function updateNavbar() {
   navbar.classList.toggle('scrolled', window.scrollY > 24);
@@ -143,8 +159,6 @@ shareButton.addEventListener('click', async () => {
     shareStatus.textContent = translate('Copy the selected portfolio link.');
   }
 });
-
-const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
 const canvas = document.getElementById('pageConstellation');
 const context = canvas?.getContext('2d');
