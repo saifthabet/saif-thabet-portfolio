@@ -28,6 +28,8 @@ const pagePath = (slug, language = 'en') => {
 };
 const url = (page, language) => `${origin}${pagePath(page.slug, language)}`;
 const arabicText = text => arabic[text] ?? text;
+const englishName = 'Saif Thabet';
+const arabicName = arabicText(englishName);
 
 // Copy keys use the source text, including its HTML entities. Preserve surrounding
 // whitespace, markup, and technical names that are shared between languages.
@@ -52,8 +54,8 @@ function homeStructuredData(page, language, personName) {
       {
         '@type': 'WebSite',
         '@id': website,
-        name: personName,
-        alternateName: language === 'ar' ? 'معرض أعمال سيف ثابت' : 'Saif Thabet Portfolio',
+        name: englishName,
+        alternateName: [arabicName, 'Saif Thabet Portfolio', 'معرض أعمال سيف ثابت'],
         url: origin + '/',
         inLanguage: languages,
       },
@@ -69,7 +71,8 @@ function homeStructuredData(page, language, personName) {
           '@type': 'Person',
           '@id': origin + '/#saif-thabet',
           name: personName,
-          url: home,
+          alternateName: language === 'ar' ? englishName : arabicName,
+          url: origin + '/',
           jobTitle: language === 'ar' ? arabicText('Software Engineer &amp; Frontend Developer') : 'Software Engineer & Frontend Developer',
           homeLocation: { '@type': 'Place', name: language === 'ar' ? arabicText("Sana'a, Yemen") : 'Sana’a, Yemen' },
           sameAs: ['https://www.linkedin.com/in/saif-thabet-25a2702a6'],
@@ -101,7 +104,7 @@ function buildPage(page, language) {
   const isArabic = language === 'ar';
   const alternateLanguage = isArabic ? 'en' : 'ar';
   const localPage = isArabic ? page.ar : page;
-  const personName = isArabic ? arabicText('Saif Thabet') : 'Saif Thabet';
+  const personName = isArabic ? arabicName : englishName;
   const nav = mobile => pages.map(item => {
     const label = (isArabic ? item.ar : item).label;
     const content = mobile ? label : `${icon(item.id)}<span>${label}</span>`;
