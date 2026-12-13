@@ -128,7 +128,7 @@ function buildPage(page, language) {
     PAGE: page.id,
     LANGUAGE: language,
     DIRECTION: isArabic ? 'rtl' : 'ltr',
-    LANGUAGE_LINK: `<a class="language-switch" id="languageSwitch" href="${pagePath(page.slug, alternateLanguage)}" hreflang="${alternateLanguage}" lang="${alternateLanguage}" dir="ltr" aria-label="${isArabic ? 'EN — English' : 'AR — العربية'}"><span>${alternateLanguage.toUpperCase()}</span></a>`,
+    LANGUAGE_LINK: `<a class="language-switch" id="languageSwitch" href="${pagePath(page.slug, alternateLanguage)}" hreflang="${alternateLanguage}" lang="${alternateLanguage}" dir="ltr" aria-label="${isArabic ? 'EN — English' : 'AR — العربية'}"><span class="language-switch__flag" aria-hidden="true"></span></a>`,
     PERSON_NAME: personName,
     TITLE: escape(localPage.title),
     DESCRIPTION: escape(localPage.description),
