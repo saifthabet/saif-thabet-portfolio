@@ -113,7 +113,7 @@ window.addEventListener('pageshow', () => {
 });
 
 const themeColor = document.querySelector('meta[name="theme-color"]');
-const themeCord = themeToggle.querySelector('.theme-toggle__cord');
+const themePull = themeToggle.querySelector('.theme-toggle__pull');
 
 function syncThemeControls() {
   const isLight = html.dataset.theme === 'light';
@@ -121,20 +121,36 @@ function syncThemeControls() {
   themeColor.content = isLight ? '#f5f3ee' : '#000000';
 }
 
-themeToggle.addEventListener('click', () => {
+function switchTheme() {
   const next = html.dataset.theme === 'light' ? 'dark' : 'light';
   html.dataset.theme = next;
   try { localStorage.setItem('theme', next); } catch { /* Storage is optional. */ }
   syncThemeControls();
+}
 
-  if (motion.matches) {
-    themeCord?.animate?.([
-      { transform: 'scaleY(1)' },
-      { transform: 'scaleY(1.42)', offset: .34 },
-      { transform: 'scaleY(.92)', offset: .72 },
-      { transform: 'scaleY(1)' },
-    ], { duration: 310, easing: 'ease-in-out' });
+themeToggle.addEventListener('click', async () => {
+  if (!motion.matches || !themePull?.animate) {
+    switchTheme();
+    return;
   }
+  if (themePull.getAnimations().length) return;
+
+  const resting = 'translateY(0)';
+  const pulled = 'translateY(11px)';
+  const pull = themePull.animate([
+    { transform: resting },
+    { transform: pulled },
+  ], { duration: 125, easing: 'ease-in', fill: 'forwards' });
+  await pull.finished;
+
+  switchTheme();
+  themePull.animate([
+    { transform: pulled, easing: 'ease-out' },
+    { transform: 'translateY(-3px)', offset: .50, easing: 'ease-in-out' },
+    { transform: 'translateY(2px)', offset: .76, easing: 'ease-out' },
+    { transform: resting },
+  ], { duration: 305 });
+  pull.cancel();
 });
 syncThemeControls();
 html.dataset.enhanced = '';

@@ -382,7 +382,7 @@ button { cursor: pointer; border: none; background: none; }
   position: relative;
   flex: none;
   width: 48px;
-  height: 54px;
+  height: 58px;
   border-radius: 24px;
 }
 html:not([data-enhanced]) .theme-toggle { display: none; }
@@ -442,23 +442,38 @@ html:not([data-enhanced]) .theme-toggle { display: none; }
 .theme-toggle__cord {
   position: absolute;
   top: 41px;
-  left: calc(50% - .5px);
-  width: 1px;
-  height: 10px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 24px;
+  overflow: hidden;
   color: var(--lamp-chain);
-  background: currentColor;
-  transform-origin: top;
   transition: color 240ms ease;
 }
-.theme-toggle__cord::after {
+.theme-toggle__pull {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 24px;
+}
+.theme-toggle__pull::before,
+.theme-toggle__pull::after {
   content: '';
   position: absolute;
-  bottom: -2px;
-  left: -2px;
+  left: 50%;
+  translate: -50% 0;
+  background: currentColor;
+}
+.theme-toggle__pull::before {
+  top: 0;
+  bottom: 3px;
+  width: 1px;
+}
+.theme-toggle__pull::after {
+  bottom: 0;
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: currentColor;
 }
 
 [data-theme="light"] .theme-toggle {
