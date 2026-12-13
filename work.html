@@ -36,10 +36,12 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <script src="/theme-init.js?v=f1e8452a5b73"></script>
-  <link rel="stylesheet" href="/style.css?v=35a607601a7f" />
-  <script src="/script.js?v=40f6f73c9e43" defer></script>
+  <link rel="stylesheet" href="/style.css?v=99151e50d0a1" />
+  <script src="/script.js?v=e0def7a4565d" defer></script>
+  <script src="/constellation.js?v=c07b8a38a4b6" defer></script>
 </head>
 <body id="top" data-page="work">
+  <canvas class="page-constellation" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
@@ -80,7 +82,6 @@
 
   <main id="main-content" tabindex="-1">
 <section class="section projects" id="projects">
-    <div class="page-constellation" aria-hidden="true"><canvas id="pageConstellation"></canvas></div>
     <div class="container">
       <h1 class="section__heading">Selected <em>Work</em></h1>
       <a class="section-jump" href="#services">Explore my services</a>
@@ -252,6 +253,7 @@
           &copy; <span id="year">2026</span> Saif Thabet
         </p>
         <div class="footer__actions">
+          <button class="background-motion" type="button" data-background-motion hidden></button>
           <button class="btn btn--outline btn--sm" id="sharePortfolio" type="button" hidden>Share portfolio</button>
           <a href="#top" class="footer__top" aria-label="Back to top">
             <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>

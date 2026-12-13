@@ -15,6 +15,7 @@ const versions = {
   THEME_VERSION: assetVersion('theme-init.js'),
   STYLE_VERSION: assetVersion('style.css'),
   SCRIPT_VERSION: assetVersion('script.js'),
+  CONSTELLATION_VERSION: assetVersion('constellation.js'),
   STREET_STYLE_VERSION: assetVersion('street.css'),
   STREET_SCRIPT_VERSION: assetVersion('street.js'),
 };
@@ -116,9 +117,7 @@ function buildPage(page, language) {
   }).join('\n    ');
   const content = page.sections.map((name, index) => {
     let section = read(`source/${name}.html`);
-    if (index === 0) {
-      if (!isStreet) section = section.replace(/<section\b[^>]*>/, '$&\n    <div class="page-constellation" aria-hidden="true"><canvas id="pageConstellation"></canvas></div>');
-    } else {
+    if (index > 0) {
       section = section.replace(/<h1\b/g, '<h2').replace(/<\/h1>/g, '</h2>');
     }
     return localizeMarkup(rewriteLinks(section), language);

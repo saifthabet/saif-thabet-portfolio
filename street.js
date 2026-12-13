@@ -3,7 +3,7 @@
   if (!track) return;
 
   const view = track.querySelector('.street-walk__frame');
-  const canvas = track.querySelector('canvas');
+  const canvas = track.querySelector('.street-walk__canvas');
   const intro = track.querySelector('.street-walk__intro');
   const context = canvas.getContext('2d');
   if (!context) return;

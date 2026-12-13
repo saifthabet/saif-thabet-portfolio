@@ -36,8 +36,10 @@
   <script src="/theme-init.js?v={{THEME_VERSION}}"></script>
   <link rel="stylesheet" href="/style.css?v={{STYLE_VERSION}}" />
   <script src="/script.js?v={{SCRIPT_VERSION}}" defer></script>
+  <script src="/constellation.js?v={{CONSTELLATION_VERSION}}" defer></script>
 </head>
 <body id="top" data-page="{{PAGE}}">
+  <canvas class="page-constellation" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
@@ -83,6 +85,7 @@
           &copy; <span id="year">{{YEAR}}</span> Saif Thabet
         </p>
         <div class="footer__actions">
+          <button class="background-motion" type="button" data-background-motion hidden></button>
           <button class="btn btn--outline btn--sm" id="sharePortfolio" type="button" hidden>Share portfolio</button>
           <a href="#top" class="footer__top" aria-label="Back to top">
             <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>

@@ -13,12 +13,14 @@
   <link rel="stylesheet" href="/style.css?v={{STYLE_VERSION}}" />
   <link rel="stylesheet" href="/street.css?v={{STREET_STYLE_VERSION}}" />
   <script src="/street.js?v={{STREET_SCRIPT_VERSION}}" defer></script>
+  <script src="/constellation.js?v={{CONSTELLATION_VERSION}}" defer></script>
 </head>
 <body>
   <header class="street-page__header">
     <a class="street-home nav__logo--image" href="index.html" aria-label="Back to Home">
       <img class="nav__brand-image" src="/saif-logo.webp" alt="" width="192" height="192" />
     </a>
+    <button class="background-motion" type="button" data-background-motion hidden></button>
   </header>
   <main>
 {{CONTENT}}
