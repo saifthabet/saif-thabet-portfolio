@@ -37,22 +37,7 @@ function syncLanguageLink() {
 
 syncLanguageLink();
 window.addEventListener('hashchange', syncLanguageLink);
-window.addEventListener('pageshow', event => {
-  if (event.persisted) delete languageSwitch.dataset.pressing;
-  syncLanguageLink();
-});
-
-languageSwitch.addEventListener('click', event => {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !motion.matches) return;
-
-  event.preventDefault();
-  if (languageSwitch.hasAttribute('data-pressing')) return;
-
-  const destination = languageSwitch.href;
-  languageSwitch.dataset.pressing = '';
-  // Let the face reach its pressed position before leaving the page.
-  setTimeout(() => location.assign(destination), 200);
-});
+window.addEventListener('pageshow', syncLanguageLink);
 
 function updateNavbar() {
   navbar.classList.toggle('scrolled', window.scrollY > 24);
