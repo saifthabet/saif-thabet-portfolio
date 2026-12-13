@@ -39,6 +39,22 @@ syncLanguageLink();
 window.addEventListener('hashchange', syncLanguageLink);
 window.addEventListener('pageshow', syncLanguageLink);
 
+function animateNavbarArrival() {
+  if (!motion.matches || !document.referrer || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
+
+  const previousPage = new URL(document.referrer);
+  if (previousPage.origin !== location.origin) return;
+
+  const links = [...navbar.querySelectorAll('.nav__link')];
+  const previousSlot = links.findIndex(link => link.pathname === previousPage.pathname);
+  if (previousSlot === -1 || links[previousSlot].hasAttribute('aria-current')) return;
+
+  html.dataset.underlineFrom = String(previousSlot);
+  window.addEventListener('pagehide', () => { delete html.dataset.underlineFrom; }, { once: true });
+}
+
+animateNavbarArrival();
+
 function updateNavbar() {
   navbar.classList.toggle('scrolled', window.scrollY > 24);
 }

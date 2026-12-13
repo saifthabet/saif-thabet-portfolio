@@ -366,7 +366,8 @@ button { cursor: pointer; border: none; background: none; }
   :is(.nav__links, .mobile-bar) {
     --underline-slot: var(--hover-slot, var(--current-slot, 0));
     --underline-step: calc((100% - 2 * var(--underline-inset) + var(--underline-gap)) / 5);
-    --underline-start: calc(var(--underline-inset) + (var(--underline-slot) + .5) * var(--underline-step) - (var(--underline-width) + var(--underline-gap)) / 2);
+    --underline-first: calc(var(--underline-inset) + (var(--underline-step) - var(--underline-width) - var(--underline-gap)) / 2);
+    --underline-start: calc(var(--underline-first) + var(--underline-slot) * var(--underline-step));
   }
   :is(.nav__links, .mobile-bar)::before,
   :is(.nav__links, .mobile-bar)::after {
@@ -390,6 +391,26 @@ button { cursor: pointer; border: none; background: none; }
     background: linear-gradient(90deg, var(--underline-ink), var(--underline-flash) 45% 58%, var(--underline-ink));
     clip-path: polygon(0 43%, 40% 38%, 49% 0, 55% 38%, 100% 44%, 57% 65%, 48% 100%, 43% 65%, 0 60%);
     transition: inset-inline-start 235ms cubic-bezier(.24,.88,.37,1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-underline-from="0"] { --underline-entry-slot: 0; }
+    [data-underline-from="1"] { --underline-entry-slot: 1; }
+    [data-underline-from="2"] { --underline-entry-slot: 2; }
+    [data-underline-from="3"] { --underline-entry-slot: 3; }
+    [data-underline-from="4"] { --underline-entry-slot: 4; }
+    [data-underline-from] :is(.nav__links, .mobile-bar) {
+      --underline-origin: calc(var(--underline-first) + var(--underline-entry-slot) * var(--underline-step));
+    }
+    [data-underline-from] :is(.nav__links, .mobile-bar)::before {
+      animation: underline-arrival 640ms cubic-bezier(.35,.04,.26,1);
+    }
+    [data-underline-from] :is(.nav__links, .mobile-bar)::after {
+      animation: underline-arrival 510ms cubic-bezier(.32,.08,.26,1);
+    }
+    @keyframes underline-arrival {
+      from { inset-inline-start: var(--underline-origin); }
+      to { inset-inline-start: var(--underline-start); }
+    }
   }
   :is(.nav__links, .mobile-bar):has(> :nth-child(2)[aria-current], > :nth-child(2) > [aria-current]) { --current-slot: 1; }
   :is(.nav__links, .mobile-bar):has(> :nth-child(3)[aria-current], > :nth-child(3) > [aria-current]) { --current-slot: 2; }
